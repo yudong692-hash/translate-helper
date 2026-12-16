@@ -1,0 +1,15 @@
+{
+  "hotkey": "<ctrl>+<alt>+y",
+  "api_base": "https://api.deepseek.com/v1",
+  "api_key": "",
+  "model": "deepseek-chat",
+  "timeout_seconds": 45,
+  "max_chars": 8000,
+  "restore_clipboard": true,
+  "start_with_windows": false,
+  "theme": "dark",
+  "auto_speak": false,
+  "tts_engine": "edge",
+  "tts_voice": "zh-CN-XiaoxiaoNeural",
+  "tts_rate": "+0%"
+}
