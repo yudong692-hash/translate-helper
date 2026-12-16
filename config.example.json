@@ -6,7 +6,7 @@
   "timeout_seconds": 45,
   "max_chars": 8000,
   "restore_clipboard": true,
-  "start_with_windows": false,
+  "start_with_windows": true,
   "theme": "dark",
   "auto_speak": false,
   "tts_engine": "edge",

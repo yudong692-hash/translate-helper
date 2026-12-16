@@ -21,7 +21,7 @@ DEFAULT_CONFIG: dict[str, Any] = {
     "timeout_seconds": 45,
     "max_chars": 8000,
     "restore_clipboard": True,
-    "start_with_windows": False,
+    "start_with_windows": True,
     "theme": "dark",
     "auto_speak": False,
     "tts_engine": "edge",

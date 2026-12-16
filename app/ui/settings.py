@@ -72,6 +72,9 @@ class SettingsWindow(ctk.CTkToplevel):
         self.restore_var = ctk.BooleanVar(value=bool(self.config.get("restore_clipboard", True)))
         self.timeout_var = ctk.StringVar(value=str(self.config.get("timeout_seconds", 45)))
         self.auto_speak_var = ctk.BooleanVar(value=bool(self.config.get("auto_speak", False)))
+        self.start_with_windows_var = ctk.BooleanVar(
+            value=bool(self.config.get("start_with_windows", True))
+        )
         self.tts_engine_var = ctk.StringVar(value=str(self.config.get("tts_engine", "edge")))
         current_voice = str(self.config.get("tts_voice", "zh-CN-XiaoxiaoNeural"))
         voice_label = next((label for label, value in VOICE_CHOICES if value == current_voice), VOICE_CHOICES[0][0])
@@ -144,13 +147,23 @@ class SettingsWindow(ctk.CTkToplevel):
 
         ctk.CTkCheckBox(
             form,
+            text="开机自动启动（登录 Windows 后挂到托盘）",
+            variable=self.start_with_windows_var,
+            font=ctk.CTkFont(family="Microsoft YaHei UI", size=13),
+            text_color=t.text,
+            fg_color=t.accent,
+            hover_color=t.accent_hover,
+        ).pack(anchor="w", padx=20, pady=(14, 8))
+
+        ctk.CTkCheckBox(
+            form,
             text="翻译完成后自动朗读",
             variable=self.auto_speak_var,
             font=ctk.CTkFont(family="Microsoft YaHei UI", size=13),
             text_color=t.text,
             fg_color=t.accent,
             hover_color=t.accent_hover,
-        ).pack(anchor="w", padx=20, pady=(14, 8))
+        ).pack(anchor="w", padx=20, pady=(4, 8))
 
         ctk.CTkCheckBox(
             form,
@@ -275,6 +288,7 @@ class SettingsWindow(ctk.CTkToplevel):
                 "restore_clipboard": bool(self.restore_var.get()),
                 "timeout_seconds": timeout,
                 "auto_speak": bool(self.auto_speak_var.get()),
+                "start_with_windows": bool(self.start_with_windows_var.get()),
                 "tts_engine": engine,
                 "tts_voice": voice_id,
             }

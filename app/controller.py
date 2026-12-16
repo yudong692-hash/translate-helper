@@ -6,6 +6,7 @@ from pathlib import Path
 
 import customtkinter as ctk
 
+from app.autostart import apply as apply_autostart
 from app.config import APP_DISPLAY_NAME, DEFAULT_HOTKEY, ConfigStore
 from app.hotkey_manager import HotkeyManager
 from app.iconutil import ensure_icon
@@ -72,6 +73,7 @@ class App:
 
     def run(self) -> None:
         self.tray.start()
+        self._sync_autostart()
         self.hotkeys.start(str(self.config.get("hotkey", DEFAULT_HOTKEY)))
         if not self.config.has_api_key():
             self.root.after(400, self.open_settings)
@@ -109,12 +111,19 @@ class App:
         hotkey = str(self.config.get("hotkey", DEFAULT_HOTKEY))
         self.hotkeys.restart(hotkey)
         self.tray.update_hotkey_label(hotkey_to_label(hotkey))
+        self._sync_autostart()
         if self.popup is not None:
             try:
                 self.popup.destroy()
             except tk.TclError:
                 pass
             self.popup = None
+
+    def _sync_autostart(self) -> None:
+        try:
+            apply_autostart(bool(self.config.get("start_with_windows", True)))
+        except OSError:
+            self.tray.notify(APP_DISPLAY_NAME, "开机自启设置失败，请用管理员以外的普通用户重试")
 
     def _on_hotkey(self) -> None:
         # Capture on the hotkey thread FIRST — never open UI before Ctrl+C.
